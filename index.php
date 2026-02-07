@@ -56,7 +56,7 @@ $posts = $stmt->fetchAll();
                     <?php foreach ($posts as $index => $post): ?>
                         <article class="card fade-in delay-<?php echo ($index + 1) * 100; ?>">
                             <div class="card-img-container">
-                                <img src="uploads/<?php echo !empty($post['image']) ? $post['image'] : 'default.jpg'; ?>"
+                                <img src="<?php echo (!empty($post['image']) && file_exists('uploads/' . $post['image'])) ? 'uploads/' . $post['image'] : 'https://placehold.co/800x600/0A2463/FFFFFF.png?text=Dinesh+Exporter'; ?>"
                                     alt="<?php echo htmlspecialchars($post['title']); ?>" class="card-img">
                             </div>
                             <div class="card-body">
